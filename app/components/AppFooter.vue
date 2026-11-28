@@ -7,7 +7,7 @@
       <p class="foil mt-6 text-2xl tracking-[0.25em]">{{ wedding.bride }} &amp; {{ wedding.groom }}</p>
       <p class="eyebrow mt-3 !text-ink/50">{{ wedding.displayDate }} · {{ wedding.venue.city }}</p>
       <div class="divider my-8" />
-      <p class="text-xs uppercase tracking-widest text-ink/40">Made with love</p>
+      <p class="text-xs uppercase tracking-widest text-ink/40">Made with 🤍 love</p>
     </div>
   </footer>
 </template>

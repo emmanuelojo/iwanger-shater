@@ -49,8 +49,8 @@ async function submit() {
           <p class="text-ink/70">
             {{
               form.attending === "yes"
-                ? "Your RSVP has been received. We can’t wait to celebrate with you."
-                : "We’re sorry you can’t make it, and thank you for letting us know."
+                ? "Your RSVP has been received. We can't wait to celebrate with you."
+                : "We're sorry you can't make it, and thank you for letting us know."
             }}
           </p>
         </div>
@@ -78,11 +78,7 @@ async function submit() {
                 ]"
                 :key="opt.v"
                 class="cursor-pointer rounded-xl border px-4 py-3 text-center font-display text-sm uppercase tracking-[0.18em] transition"
-                :class="
-                  form.attending === opt.v
-                    ? 'border-gold bg-gold text-milk'
-                    : 'border-linen bg-milk text-ink/70 hover:border-gold/50'
-                "
+                :class="form.attending === opt.v ? 'pressed' : 'border-linen bg-milk text-ink/70 hover:border-gold/50'"
               >
                 <input v-model="form.attending" type="radio" name="attending" :value="opt.v" class="sr-only" />
                 {{ opt.t }}
