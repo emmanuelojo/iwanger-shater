@@ -12,7 +12,7 @@ export const wedding: WeddingConfig = {
   bride: "Iwanger",
   groom: "Shater",
   date: "2027-03-13T15:00:00+02:00", // Lake Como = CEST in October
-  displayDate: "13 . 02 . 27",
+  displayDate: "13 . 03 . 27",
   venue: { name: "GIM Guest House", city: "Abuja", country: "Nigeria" },
 };
 
