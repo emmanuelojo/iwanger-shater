@@ -24,7 +24,7 @@ async function copy() {
 <template>
   <button
     type="button"
-    class="inline-flex items-center gap-1.5 rounded-full border border-gold/40 px-3 py-1 font-display text-[11px] uppercase tracking-[0.2em] text-gold transition hover:bg-gold hover:text-milk"
+    class="inline-flex items-center gap-1.5 rounded-full border border-gold/40 px-3 py-1 font-display text-[11px] uppercase tracking-[0.2em] text-gold transition hover:bg-cream hover:text-gold-dark"
     :aria-label="`Copy ${label ?? 'value'}`"
     @click="copy"
   >

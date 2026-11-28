@@ -10,8 +10,9 @@
   body {
     @apply bg-pearl font-body font-light text-ink;
   }
+
   ::selection {
-    @apply bg-gold/20 text-ink;
+    @apply bg-sand/60 text-ink;
   }
 }
 
@@ -21,12 +22,15 @@
     @apply font-display text-xs uppercase tracking-invite text-gold sm:text-sm;
   }
 
-  /* foil-pressed gold text */
+  /* Letterpress text: same tone as the paper, pressed in by light + shadow.
+     Use for LARGE display text only (names, date, countdown digits). */
   .foil {
-    @apply font-display font-medium uppercase text-gold;
+    @apply font-display font-medium uppercase;
+    color: #ece6db;
     text-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.9),
-      0 -1px 0 rgba(138, 111, 69, 0.15);
+      0 -1px 0 rgba(110, 100, 85, 0.55),
+      /* shadow edge (top-left of the dent) */ 0 1px 0 #ffffff,
+      /* light catching the lower lip */ 0 2px 3px rgba(255, 255, 255, 0.7);
   }
 
   .section {
@@ -47,16 +51,28 @@
     @apply inline-flex items-center justify-center gap-2 rounded-full px-8 py-3
            font-display text-sm uppercase tracking-invite transition duration-300;
   }
+
+  /* Raised button: a white pill lifted off the page */
   .btn-gold {
-    @apply btn bg-gold text-milk hover:bg-gold-dark;
-  }
-  .btn-ghost {
-    @apply btn border border-gold/50 text-gold hover:bg-gold hover:text-milk;
+    @apply btn bg-milk text-gold-dark shadow-emboss hover:-translate-y-0.5 hover:bg-chalk;
   }
 
-  /* Gives any lily PNG/SVG a blind-emboss look on cream paper */
+  /* Sunken button: pressed into the page */
+  .btn-ghost {
+    @apply btn bg-ivory text-gold shadow-pressed hover:text-gold-dark;
+  }
+
+  /* Selected state for toggles, chips and radio cards */
+  .pressed {
+    @apply border-sand bg-cream text-gold-dark;
+    box-shadow:
+      inset 0 2px 5px rgba(110, 100, 85, 0.22),
+      0 1px 0 #fff;
+  }
+
+  /* Pressed-paper look for the lilies */
   .emboss-img {
-    filter: drop-shadow(-1px -1px 0 rgba(255, 255, 255, 0.95)) drop-shadow(1px 2px 2px rgba(138, 111, 69, 0.22));
+    filter: drop-shadow(-1px -1px 0 rgba(255, 255, 255, 1)) drop-shadow(1px 2px 2px rgba(110, 100, 85, 0.22));
   }
 
   .divider {
@@ -68,6 +84,7 @@
            text-ink placeholder:text-ink/35 transition
            focus:border-gold/60 focus:outline-none focus:ring-2 focus:ring-gold/20;
   }
+
   .label {
     @apply mb-2 block font-display text-xs uppercase tracking-invite text-ink/60;
   }
@@ -160,7 +177,7 @@
   height: 2px;
   transform-origin: left;
   transform: scaleX(0);
-  background: rgb(168 139 94 / 0.7);
+  background: rgb(138 130 117 / 0.55);
   pointer-events: none;
 }
 

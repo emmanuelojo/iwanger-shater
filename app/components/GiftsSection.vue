@@ -111,7 +111,7 @@ const rows = computed(() => [
           :key="c"
           type="button"
           class="rounded-full px-8 py-2 font-display text-sm uppercase tracking-invite transition"
-          :class="currency === c ? 'bg-gold text-milk' : 'text-ink/60 hover:text-gold'"
+          :class="currency === c ? 'pressed' : 'text-ink/60 hover:text-gold'"
           @click="currency = c"
         >
           {{ c === "NGN" ? "₦ Naira" : "$ Dollars" }}
@@ -176,11 +176,7 @@ const rows = computed(() => [
                   :key="p"
                   type="button"
                   class="rounded-xl border px-2 py-3 text-sm transition"
-                  :class="
-                    amount === p
-                      ? 'border-gold bg-gold text-milk'
-                      : 'border-linen bg-milk text-ink/70 hover:border-gold/50'
-                  "
+                  :class="amount === p ? 'pressed' : 'border-linen bg-milk text-ink/70 hover:border-gold/50'"
                   @click="amount = p"
                 >
                   {{ fmt(p) }}
