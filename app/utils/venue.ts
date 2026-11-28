@@ -5,7 +5,7 @@ export const venueDetails = {
   schedule: [
     { title: "Ceremony", time: "10:00 AM", note: "Please be seated by 9:45 AM" },
     { title: "Reception", time: "12:00 PM", note: "Dinner, music and dancing to follow" },
-    { title: "Dress code", time: "Formal", note: "Soft neutrals welcome; please avoid white" },
+    { title: "Dress code", time: "Formal", note: "Soft neutrals welcome" },
   ],
 };
 
