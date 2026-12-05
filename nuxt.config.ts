@@ -17,16 +17,20 @@ export default defineNuxtConfig({
     rsvpWebhookUrl: "",
     public: {
       paystackPublicKey: "",
-      siteUrl: "", // e.g. https://iwanger-shater.vercel.app
+      siteUrl: "https://iwanger-shater.vercel.app/",
     },
   },
   app: {
     head: {
-      title: "Iwanger & Shater",
+      title: "Iwanger 🤍 Shater",
       meta: [
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         { name: "theme-color", content: "#FAF8F4" },
-        { name: "description", content: "Join us at Villa Astor, Lake Como on 17 October 2027." },
+        {
+          name: "description",
+          content:
+            "Together with their families, Iwanger & Shater request the pleasure of your company at GIM Guest House, Abuja.",
+        },
       ],
     },
   },

@@ -35,7 +35,7 @@ async function submit() {
 <template>
   <section id="rsvp" class="bg-pearl">
     <div class="section">
-      <SectionHeading
+      <SectionHeader
         eyebrow="Kindly reply"
         title="RSVP"
         subtitle="We would be honoured to celebrate with you. Please let us know if you can make it."

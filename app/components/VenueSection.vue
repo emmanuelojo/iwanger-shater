@@ -3,9 +3,9 @@ const { mapQuery, address, schedule } = venueDetails;
 </script>
 
 <template>
-  <section id="venue" class="bg-pearl">
+  <section id="venue">
     <div class="section">
-      <SectionHeading
+      <SectionHeader
         eyebrow="The venue"
         :title="wedding.venue.name"
         :subtitle="`${wedding.venue.city}, ${wedding.venue.country}`"
@@ -28,7 +28,7 @@ const { mapQuery, address, schedule } = venueDetails;
         <div class="flex flex-col gap-4 lg:col-span-2">
           <div v-reveal.right class="card-paper p-6">
             <p class="eyebrow">Address</p>
-            <p class="mt-3 leading-relaxed text-ink/80">{{ address }}</p>
+            <p class="mt-3 leading-relaxed text-dark-grey-brown">{{ address }}</p>
             <div class="mt-5 flex flex-wrap gap-3">
               <a :href="mapDirectionsUrl(mapQuery)" target="_blank" rel="noopener" class="btn-gold !px-6 !py-2.5">
                 Directions
@@ -42,9 +42,9 @@ const { mapQuery, address, schedule } = venueDetails;
           <div v-for="item in schedule" :key="item.title" class="card-paper flex items-start justify-between gap-4 p-6">
             <div>
               <p class="eyebrow">{{ item.title }}</p>
-              <p class="mt-2 text-sm text-ink/70">{{ item.note }}</p>
+              <p class="mt-2 text-sm text-dark-grey-brown">{{ item.note }}</p>
             </div>
-            <p class="foil whitespace-nowrap text-xl">{{ item.time }}</p>
+            <p class="whitespace-nowrap text-xl text-dark-grey-brown/40">{{ item.time }}</p>
           </div>
 
           <AddToCalendar v-reveal.right="500" />
