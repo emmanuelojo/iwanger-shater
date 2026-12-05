@@ -80,7 +80,7 @@ const { bride, groom, displayDate, venue } = wedding;
 </template> -->
 
 <script setup lang="ts">
-const { bride, groom, displayDate, venue } = wedding;
+const { bride, brideOtherNames, groom, groomOtherNames, displayDate, venue } = wedding;
 </script>
 
 <template>
@@ -127,40 +127,49 @@ const { bride, groom, displayDate, venue } = wedding;
 
       <div class="divider draw my-8" style="--d: 300ms" />
 
-      <p class="eyebrow rise !text-ink/60" style="--d: 500ms">Together with their families</p>
+      <p class="eyebrow rise !text-dark-grey-brown" style="--d: 500ms">Together with their families</p>
 
       <h1 class="mt-8">
-        <span class="foil rise block text-5xl tracking-[0.18em] sm:text-7xl md:text-8xl" style="--d: 700ms">
+        <span class="foil rise flex items-center text-5xl tracking-[0.18em] sm:text-7xl md:text-8xl" style="--d: 700ms">
           {{ bride }}
+          <span class="flex flex-nowrap tracking-[0.05em] text-[12px]">{{ brideOtherNames }}</span>
         </span>
         <span class="rise my-2 block font-script text-4xl text-gold sm:text-5xl" style="--d: 900ms">and</span>
-        <span class="foil rise block text-5xl tracking-[0.18em] sm:text-7xl md:text-8xl" style="--d: 1050ms">
+        <span
+          class="foil rise flex items-center text-5xl tracking-[0.18em] sm:text-7xl md:text-8xl"
+          style="--d: 1050ms"
+        >
           {{ groom }}
+          <span class="flex flex-nowrap tracking-[0.18em] text-[12px]">{{ groomOtherNames }}</span>
         </span>
       </h1>
 
-      <p class="eyebrow rise mx-auto mt-10 max-w-sm !text-ink/60 leading-loose" style="--d: 1300ms">
-        Request the pleasure of your company at their wedding celebration
+      <p class="eyebrow rise mx-auto mt-10 max-w-sm !text-dark-grey-brown leading-loose" style="--d: 1300ms">
+        REQUEST THE PLEASURE OF YOUR PRESENCE AT THE CELEBRATION OF THEIR MARRIAGE
       </p>
 
-      <p class="foil rise mt-8 text-3xl tracking-[0.35em] sm:text-4xl" style="--d: 1500ms">
+      <p class="foil rise mt-8 text-3xl tracking-[0.35em] sm:text-4xl text-light-grey" style="--d: 1500ms">
         {{ displayDate }}
       </p>
 
-      <p class="eyebrow rise mt-8 !text-ink/60 leading-loose" style="--d: 1650ms">
+      <p class="eyebrow rise mt-8 !text-dark-grey-brown leading-loose" style="--d: 1650ms">
         {{ venue.name }}<br />{{ venue.city }}, {{ venue.country }}
       </p>
 
-      <p class="eyebrow rise mt-6 !text-[10px] !text-gold/80" style="--d: 1750ms">Reception to follow</p>
+      <p class="eyebrow rise mt-6 !text-[10px] !text-dark-grey-brown" style="--d: 1750ms">
+        Reception follows after at the same location
+      </p>
+
+      <p class="eyebrow rise mt-6 !text-[14px] !text-dark-grey-brown" style="--d: 1750ms">Dress code: white</p>
 
       <div class="rise mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row" style="--d: 1900ms">
         <a href="#rsvp" class="btn-gold">RSVP</a>
-        <a href="#venue" class="btn-ghost">View venue</a>
+        <a href="#events" class="btn-ghost">View events</a>
       </div>
     </div>
 
-    <a href="#venue" aria-label="Scroll down" class="absolute bottom-6 left-1/2 hidden -translate-x-1/2 sm:block">
-      <span class="block h-12 w-px animate-pulse bg-gradient-to-b from-gold/60 to-transparent" />
+    <a href="#toast" aria-label="Scroll down" class="absolute bottom-6 left-1/2 hidden -translate-x-1/2 sm:block">
+      <span class="block h-12 w-px animate-pulse bg-gradient-to-b from-dark-grey-brown to-transparent" />
     </a>
   </section>
 </template>

@@ -26,7 +26,7 @@ const close = () => (open.value = false);
         class="flex h-11 w-11 items-center justify-center rounded-full border border-gold/60"
         aria-label="Back to top"
       >
-        <span class="font-script text-xl text-gold">I&nbsp;S</span>
+        <span class="font-script text-xl text-dark-grey-brown">I&nbsp;S</span>
       </a>
 
       <!-- Desktop links -->
@@ -34,7 +34,7 @@ const close = () => (open.value = false);
         <li v-for="link in navLinks" :key="link.href">
           <a
             :href="link.href"
-            class="font-display text-sm uppercase tracking-invite text-ink/70 transition hover:text-gold"
+            class="font-display text-sm uppercase tracking-invite text-dark-grey-brown transition hover:text-gold"
           >
             {{ link.label }}
           </a>
@@ -63,7 +63,11 @@ const close = () => (open.value = false);
     >
       <ul v-if="open" class="space-y-6 px-6 pb-10 pt-4 text-center md:hidden">
         <li v-for="link in navLinks" :key="link.href">
-          <a :href="link.href" class="font-display text-lg uppercase tracking-invite text-ink/80" @click="close">
+          <a
+            :href="link.href"
+            class="font-display text-lg uppercase tracking-invite text-dark-grey-brown"
+            @click="close"
+          >
             {{ link.label }}
           </a>
         </li>

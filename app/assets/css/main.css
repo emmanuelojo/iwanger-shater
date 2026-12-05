@@ -19,7 +19,7 @@
 @layer components {
   /* small wide-tracked caps like "TOGETHER WITH THEIR FAMILIES" */
   .eyebrow {
-    @apply font-display text-xs uppercase tracking-invite text-gold sm:text-sm;
+    @apply font-display text-xs uppercase tracking-invite text-dark-grey-brown sm:text-sm;
   }
 
   /* Letterpress text: same tone as the paper, pressed in by light + shadow.
@@ -221,5 +221,208 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+/* ───────────── Toast section ───────────── */
+
+/* Letterpress emphasis for a phrase inside running text */
+.letterpress {
+  color: #f1ece2;
+  font-weight: 500;
+  text-shadow:
+    0 -1px 0 rgba(110, 100, 85, 0.6),
+    0 1px 0 #ffffff,
+    0 3px 4px rgba(255, 255, 255, 0.8);
+}
+
+/* "Light": white, haloed, edged just enough to stay readable */
+.light-word {
+  color: #fffefb;
+  font-weight: 500;
+  -webkit-text-stroke: 0.6px rgba(110, 100, 85, 0.38);
+  text-shadow:
+    0 0 14px rgba(255, 255, 255, 1),
+    0 0 36px rgba(255, 255, 255, 0.95),
+    0 1px 0 rgba(110, 100, 85, 0.18);
+  animation: glow 5.5s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    text-shadow:
+      0 0 14px #fff,
+      0 0 36px rgba(255, 255, 255, 0.95),
+      0 1px 0 rgba(110, 100, 85, 0.18);
+  }
+  50% {
+    text-shadow:
+      0 0 22px #fff,
+      0 0 60px #fff,
+      0 1px 0 rgba(110, 100, 85, 0.18);
+  }
+}
+
+/* Light rays */
+.toast-rays {
+  background: repeating-conic-gradient(
+    from -30deg at 50% 0%,
+    rgba(255, 255, 255, 0.7) 0deg 3deg,
+    transparent 3deg 11deg
+  );
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  animation: shimmer 9s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+/* Ripples */
+.ripple {
+  transform-origin: 400px 400px;
+  animation: ripple 12s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  opacity: 0;
+}
+@keyframes ripple {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* Pointer light (hidden until a mouse moves) */
+.toast-pointer {
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 40%),
+    rgba(255, 255, 255, 0.75),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+#toast:hover .toast-pointer {
+  opacity: 1;
+}
+@media (hover: none) {
+  .toast-pointer {
+    display: none;
+  }
+}
+
+/* Motes drifting up like fountain spray */
+.mote {
+  opacity: 0;
+  box-shadow:
+    0 0 8px 2px rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(110, 100, 85, 0.2);
+  animation-name: mote;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+}
+@keyframes mote {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(14px, -85vh, 0);
+    opacity: 0;
+  }
+}
+
+/* The glasses clink every few seconds */
+.glass {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.glass-l {
+  animation: clink-l 6s ease-in-out infinite;
+}
+.glass-r {
+  animation: clink-r 6s ease-in-out infinite;
+}
+@keyframes clink-l {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  72% {
+    transform: rotate(9deg);
+  }
+  80% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes clink-r {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  72% {
+    transform: rotate(-9deg);
+  }
+  80% {
+    transform: rotate(-6deg);
+  }
+}
+.spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: spark 6s ease-in-out infinite;
+}
+@keyframes spark {
+  0%,
+  68%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  74% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  88% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ripple,
+  .mote,
+  .toast-rays,
+  .light-word,
+  .glass-l,
+  .glass-r,
+  .spark {
+    animation: none !important;
+  }
+  .ripple {
+    opacity: 0.35;
+    transform: scale(1.6);
+  }
+  .mote {
+    display: none;
   }
 }

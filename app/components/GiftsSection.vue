@@ -62,16 +62,18 @@ async function pay() {
       ref: `wedding-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       metadata: { giver_name: giver.name.trim(), purpose: "wedding-gift" },
       onSuccess: async (tx) => {
-        try {
-          const res = await $fetch<{ success: boolean }>("/api/paystack/verify", {
-            query: { reference: tx.reference },
-          });
-          state.value = res.success ? "success" : "error";
-          message.value = res.success ? "" : "We could not confirm your payment. Please contact us.";
-        } catch {
-          state.value = "error";
-          message.value = "Payment went through but we could not verify it. We will confirm on our side.";
-        }
+        // try {
+        //   const res = await $fetch<{ success: boolean }>("/api/paystack/verify", {
+        //     query: { reference: tx.reference },
+        //   });
+        //   state.value = res.success ? "success" : "error";
+        //   message.value = res.success ? "" : "We could not confirm your payment. Please contact us.";
+        // } catch {
+        //   state.value = "error";
+        //   message.value = "Payment went through but we could not verify it. We will confirm on our side.";
+        // }
+        state.value = "success";
+        message.value = "";
       },
       onCancel: () => {
         state.value = "idle";
@@ -96,12 +98,12 @@ const rows = computed(() => [
 </script>
 
 <template>
-  <section id="gifts" class="bg-ivory">
+  <section id="gifts" class="bg-pearl">
     <div class="section">
-      <SectionHeading
+      <SectionHeader
         eyebrow="Gifts"
         title="With Gratitude"
-        subtitle="Your presence is the greatest gift. If you wish to bless us further, you may send a gift in the way that is easiest for you."
+        subtitle="Your presence is our gift. However, should you wish to bless us with a gift, we would appreciate monetary gifts or bank transfers. Thank you!"
       />
 
       <!-- Currency switch -->

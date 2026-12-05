@@ -27,12 +27,13 @@ useHead({ link: [{ rel: "canonical", href: siteUrl }] });
 </script>
 
 <template>
-  <div class="min-h-screen bg-pearl">
+  <div class="min-h-screen bg-light-orange">
     <AppHeader />
     <main>
       <HeroSection />
+      <ToastSection />
       <CountdownSection />
-      <VenueSection />
+      <EventsSection />
       <HotelsSection />
       <!-- <RsvpSection /> -->
       <GiftsSection />

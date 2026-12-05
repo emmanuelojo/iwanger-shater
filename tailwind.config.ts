@@ -4,10 +4,47 @@ export default <Partial<Config>>{
   theme: {
     extend: {
       colors: {
+        "dark-grey-brown": "#432a11",
+        "light-yellow": "#Fdfdfc",
+        "light-orange": "#F4f3f0",
+        "light-grey": "#E7e6e4",
+        grey: "#969493",
+        "light-grey-2": "#B5b4b3",
+        "light-orange-2": "#E8d7d7",
+        "light-orange-3": "#F3ece6",
+        "light-orange-4": "#D9cfc5",
+        "light-orange-5": "#Fcfaf7",
+        "pastel-grey-orange": "#C4b7ab",
+        white: "#Fefefe",
+        "light-orange-6": "#E8e2dd",
+        "grey-orange": "#Afa59a",
+        "grey-orange-2": "#9a8f83",
+        "pastel-grey-orange-2": "#C9c0b6",
+        "light-orange-7": "#Efe8e1",
+        // "#Fefdfb",
+        // "#Bfb3a6",
+        // "#D9cfc6",
+        // "#A59889",
+        // "#Ece5df",
+        // "#Fdfcf9",
+        // "#D1cac0",
+        // "#Aba398",
+        // "#847b70",
+
+        // "#010101",
+        // "#747474",
+        // "#353535",
+        // "#B8b8b8",
+        // "#E1e2e1",
+        // "#C1bcb1",
+        // "#71604b",
+        // "#988c7b",
+        // "#47341f",
+
         // Light → deep: every value is a tint of white
         chalk: "#FFFFFF", // pure highlight
         milk: "#FEFDFB", // cards
-        pearl: "#FAF8F4", // page
+        pearl: "#f4f3f0", // page
         ivory: "#F5F1EA", // alternate sections
         cream: "#EEE9DF", // pressed / inset
         linen: "#E6E0D5", // borders

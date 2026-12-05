@@ -3,10 +3,10 @@
 <template>
   <section id="stay" class="bg-ivory">
     <div class="section">
-      <SectionHeading
+      <SectionHeader
         eyebrow="Where to stay"
         title="Accommodation"
-        subtitle="Lake Como is busy in October, so we recommend booking early. Here are a few places we love."
+        subtitle="GIM Guest House is busy in March, so we recommend booking early. Here are a few places we love."
       />
 
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
