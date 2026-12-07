@@ -35,7 +35,7 @@ useHead({ link: [{ rel: "canonical", href: siteUrl }] });
       <CountdownSection />
       <EventsSection />
       <HotelsSection />
-      <!-- <RsvpSection /> -->
+      <RsvpSection />
       <GiftsSection />
     </main>
     <AppFooter />

@@ -9,14 +9,14 @@ export interface WeddingEvent {
 }
 
 export const weddingEvents: WeddingEvent[] = [
-  {
-    id: "dowry",
-    title: "Dowry Ceremony",
-    time: "8:00 AM",
-    venue: "New Hope International School",
-    address: "Behind New Hope International School, Kuje, Abuja.",
-    mapQuery: "New Hope International School, Kuje, Abuja, Nigeria",
-  },
+  // {
+  //   id: "dowry",
+  //   title: "Dowry Ceremony",
+  //   time: "8:00 AM",
+  //   venue: "New Hope International School",
+  //   address: "Behind New Hope International School, Kuje, Abuja.",
+  //   mapQuery: "New Hope International School, Kuje, Abuja, Nigeria",
+  // },
   {
     id: "joining",
     title: "Christian Joining",

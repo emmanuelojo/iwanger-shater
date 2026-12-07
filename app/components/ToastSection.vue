@@ -2,22 +2,40 @@
 /**
  * k: 'press' → letterpress emphasis ("fountain of life")
  *    'glow'  → luminous emphasis ("light")
+ *
+ * Then spake Jesus again unto them, saying, I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life.
  */
 const words: { w: string; k?: "press" | "glow" }[] = [
-  { w: "“For" },
-  { w: "with" },
-  { w: "you" },
-  { w: "is" },
+  { w: "Then" },
+  { w: "spake" },
+  { w: "Jesus" },
+  { w: "again" },
+  { w: "unto" },
+  { w: "them," },
+  { w: "saying," },
+  { w: "I" },
+  { w: "am" },
   { w: "the" },
-  { w: "fountain", k: "press" },
-  { w: "of", k: "press" },
-  { w: "life;", k: "press" },
-  { w: "in" },
-  { w: "your" },
   { w: "light", k: "glow" },
-  { w: "we" },
-  { w: "see" },
-  { w: "light.”", k: "glow" },
+  { w: "of" },
+  { w: "the" },
+  { w: "world:", k: "glow" },
+  { w: "he" },
+  { w: "that" },
+  { w: "followeth", k: "press" },
+  { w: "me", k: "press" },
+  { w: "shall" },
+  { w: "not" },
+  { w: "walk" },
+  { w: "in" },
+  { w: "darkness," },
+  { w: "but" },
+  { w: "shall" },
+  { w: "have" },
+  { w: "the" },
+  { w: "light", k: "glow" },
+  { w: "of" },
+  { w: "life.", k: "glow" },
 ];
 
 // Fixed values (not random) so server and client render identically
@@ -111,8 +129,43 @@ function onMove(e: PointerEvent) {
 
     <!-- ░░ Content ░░ -->
     <div class="mx-auto max-w-5xl px-6 py-28 text-center sm:py-40">
+      <!-- Tier 1: THE VERSE -->
+      <blockquote class="mx-auto mt-12 max-w-4xl sm:mt-16">
+        <p
+          class="font-display text-[2.1rem] font-light italic leading-[1.25] text-gold sm:text-5xl md:text-6xl lg:text-7xl"
+        >
+          <span
+            v-for="(item, i) in words"
+            :key="i"
+            v-reveal="i * 90"
+            class="inline-block pr-[0.28em]"
+            :class="{ letterpress: item.k === 'press', 'light-word': item.k === 'glow' }"
+            >{{ item.w }}</span
+          >
+        </p>
+
+        <!-- Tier 2: the reference -->
+        <footer v-reveal="1500" class="mt-10 flex items-center justify-center gap-5 sm:mt-14">
+          <span class="h-px w-10 bg-gradient-to-r from-transparent to-gold-light/60 sm:w-20" />
+          <cite class="font-display text-sm uppercase not-italic tracking-invite text-gold-dark sm:text-base">
+            John 8:12
+          </cite>
+          <span class="h-px w-10 bg-gradient-to-l from-transparent to-gold-light/60 sm:w-20" />
+        </footer>
+      </blockquote>
+
+      <!-- Tier 3: quiet closing line -->
+      <!-- <div v-reveal="1700" class="mt-16 sm:mt-24">
+        <p class="font-display text-lg italic text-ink/60 sm:text-xl">
+          Raise a glass to love, to light, and to the life ahead.
+        </p>
+        <p class="eyebrow mt-6 !text-[11px] !text-gold-light">
+          Love <span class="mx-2 opacity-60">·</span> Light <span class="mx-2 opacity-60">·</span> Life
+        </p>
+      </div> -->
+
       <!-- Tier 3: glasses + eyebrow -->
-      <div v-reveal class="mx-auto flex flex-col items-center">
+      <div v-reveal class="mx-auto mt-10 flex flex-col items-center">
         <svg
           viewBox="0 0 120 110"
           class="emboss-img h-14 w-14 text-gold-light"
@@ -135,42 +188,7 @@ function onMove(e: PointerEvent) {
             <path d="M60 6v10M55 11h10" />
           </g>
         </svg>
-        <p class="eyebrow mt-5 !text-gold-light">A toast to the beginning</p>
-      </div>
-
-      <!-- Tier 1: THE VERSE -->
-      <blockquote class="mx-auto mt-12 max-w-4xl sm:mt-16">
-        <p
-          class="font-display text-[2.1rem] font-light italic leading-[1.25] text-gold sm:text-5xl md:text-6xl lg:text-7xl"
-        >
-          <span
-            v-for="(item, i) in words"
-            :key="i"
-            v-reveal="i * 90"
-            class="inline-block pr-[0.28em]"
-            :class="{ letterpress: item.k === 'press', 'light-word': item.k === 'glow' }"
-            >{{ item.w }}</span
-          >
-        </p>
-
-        <!-- Tier 2: the reference -->
-        <footer v-reveal="1500" class="mt-10 flex items-center justify-center gap-5 sm:mt-14">
-          <span class="h-px w-10 bg-gradient-to-r from-transparent to-gold-light/60 sm:w-20" />
-          <cite class="font-display text-sm uppercase not-italic tracking-invite text-gold-dark sm:text-base">
-            Psalms 36:9
-          </cite>
-          <span class="h-px w-10 bg-gradient-to-l from-transparent to-gold-light/60 sm:w-20" />
-        </footer>
-      </blockquote>
-
-      <!-- Tier 3: quiet closing line -->
-      <div v-reveal="1700" class="mt-16 sm:mt-24">
-        <p class="font-display text-lg italic text-ink/60 sm:text-xl">
-          Raise a glass to love, to light, and to the life ahead.
-        </p>
-        <p class="eyebrow mt-6 !text-[11px] !text-gold-light">
-          Love <span class="mx-2 opacity-60">·</span> Light <span class="mx-2 opacity-60">·</span> Life
-        </p>
+        <!-- <p class="eyebrow mt-5 !text-gold-light">A toast to the beginning</p> -->
       </div>
     </div>
   </section>

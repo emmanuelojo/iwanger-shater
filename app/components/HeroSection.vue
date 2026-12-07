@@ -80,7 +80,7 @@ const { bride, groom, displayDate, venue } = wedding;
 </template> -->
 
 <script setup lang="ts">
-const { bride, brideOtherNames, groom, groomOtherNames, displayDate, venue } = wedding;
+const { bride, groom, displayDate, venue } = wedding;
 </script>
 
 <template>
@@ -94,32 +94,23 @@ const { bride, brideOtherNames, groom, groomOtherNames, displayDate, venue } = w
       class="absolute -bottom-1/3 -right-1/4 -z-10 h-[60vw] w-[60vw] rounded-full bg-[radial-gradient(circle,rgba(239,233,223,0.9),transparent_65%)]"
     />
 
-    <!-- Left lily cluster -->
-    <div
-      class="parallax pointer-events-none absolute -left-8 -bottom-10 w-36 opacity-50 sm:w-60 sm:opacity-100 md:-left-2 md:w-72 lg:w-96"
-      style="--parallax: -80px"
-      aria-hidden="true"
-    >
-      <div class="rise" style="--d: 900ms">
-        <div class="sway relative">
-          <CallaLily class="w-full" />
-          <CallaLily class="absolute -right-1/4 bottom-0 w-3/4 rotate-[11deg]" />
-        </div>
-      </div>
-    </div>
-
-    <!-- Right lily -->
-    <div
-      class="parallax pointer-events-none absolute -right-8 top-24 w-28 opacity-40 sm:w-48 sm:opacity-100 md:-right-2 md:w-60 lg:w-72"
-      style="--parallax: -40px"
-      aria-hidden="true"
-    >
-      <div class="rise" style="--d: 1200ms">
-        <div class="sway" style="animation-delay: -4s">
-          <CallaLily flip class="w-full" />
-        </div>
-      </div>
-    </div>
+    <!-- Pendant lights -->
+    <HangingLights
+      class="left-2 sm:left-10 lg:left-24"
+      :bulbs="[
+        { length: 70, size: 34, delay: 0 },
+        { length: 170, size: 48, delay: -2.2 },
+        { length: 110, size: 38, delay: -4.1, hideOnMobile: true },
+      ]"
+    />
+    <HangingLights
+      class="right-2 sm:right-10 lg:right-24"
+      :bulbs="[
+        { length: 120, size: 38, delay: -1.3, hideOnMobile: true },
+        { length: 190, size: 50, delay: -3.4 },
+        { length: 80, size: 34, delay: -5.2 },
+      ]"
+    />
 
     <!-- Content -->
     <div class="relative mx-auto max-w-2xl text-center">
@@ -130,17 +121,20 @@ const { bride, brideOtherNames, groom, groomOtherNames, displayDate, venue } = w
       <p class="eyebrow rise !text-dark-grey-brown" style="--d: 500ms">Together with their families</p>
 
       <h1 class="mt-8">
-        <span class="foil rise flex items-center text-5xl tracking-[0.18em] sm:text-7xl md:text-8xl" style="--d: 700ms">
-          {{ bride }}
-          <span class="flex flex-nowrap tracking-[0.05em] text-[12px]">{{ brideOtherNames }}</span>
-        </span>
-        <span class="rise my-2 block font-script text-4xl text-gold sm:text-5xl" style="--d: 900ms">and</span>
         <span
-          class="foil rise flex items-center text-5xl tracking-[0.18em] sm:text-7xl md:text-8xl"
+          class="foil rise flex items-center justify-center tracking-[0.18em] text-gold text-4xl sm:text-7xl md:text-8xl"
+          style="--d: 700ms"
+        >
+          {{ bride }}
+        </span>
+
+        <span class="rise my-2 block font-script text-4xl text-gold sm:text-5xl" style="--d: 900ms"> and </span>
+
+        <span
+          class="foil rise flex items-center justify-center tracking-[0.18em] text-gold text-4xl sm:text-7xl md:text-8xl"
           style="--d: 1050ms"
         >
           {{ groom }}
-          <span class="flex flex-nowrap tracking-[0.18em] text-[12px]">{{ groomOtherNames }}</span>
         </span>
       </h1>
 

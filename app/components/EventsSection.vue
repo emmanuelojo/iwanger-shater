@@ -16,14 +16,14 @@ const active = computed(() => weddingEvents.find((e) => e.id === activeId.value)
         <!-- Timeline -->
         <ol class="relative flex flex-col gap-6 lg:col-span-2">
           <!-- vertical line -->
-          <span
+          <!-- <span
             class="absolute bottom-6 left-[11px] top-6 w-px bg-gradient-to-b from-transparent via-sand to-transparent"
             aria-hidden="true"
-          />
+          /> -->
 
           <li v-for="(e, i) in weddingEvents" :key="e.id" v-reveal.right="i * 150" class="relative pl-10">
             <!-- dot -->
-            <span
+            <!-- <span
               class="absolute left-0 top-8 flex h-6 w-6 items-center justify-center rounded-full border border-linen bg-milk shadow-emboss"
               aria-hidden="true"
             >
@@ -31,7 +31,7 @@ const active = computed(() => weddingEvents.find((e) => e.id === activeId.value)
                 class="h-2 w-2 rounded-full transition"
                 :class="activeId === e.id ? 'bg-gold shadow-pressed' : 'bg-sand'"
               />
-            </span>
+            </span> -->
 
             <button
               type="button"

@@ -26,7 +26,7 @@ const close = () => (open.value = false);
         class="flex h-11 w-11 items-center justify-center rounded-full border border-gold/60"
         aria-label="Back to top"
       >
-        <span class="font-script text-xl text-dark-grey-brown">I&nbsp;S</span>
+        <img src="/images/logo.png" alt="" class="h-11 min-h-11 w-11 min-w-11" />
       </a>
 
       <!-- Desktop links -->
