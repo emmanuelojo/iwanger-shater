@@ -31,16 +31,40 @@ export default defineEventHandler(async (event) => {
     message: (body.message ?? "").slice(0, 1000),
   };
 
-  const { rsvpWebhookUrl } = useRuntimeConfig(event);
+  const { rsvpWebhookUrl, rsvpWebhookSecret } = useRuntimeConfig(event);
+
   if (!rsvpWebhookUrl) {
     console.warn("[rsvp] NUXT_RSVP_WEBHOOK_URL not set. Logging only:", payload);
-    return { ok: true };
+    // return { ok: true };
+    throw createError({
+      statusCode: 500,
+      statusMessage: "RSVP webhook is not configured.",
+    });
+  }
+
+  if (!rsvpWebhookSecret) {
+    console.error("[rsvp] NUXT_RSVP_WEBHOOK_SECRET not set. Webhook secret not configured");
+    throw createError({
+      statusCode: 500,
+      statusMessage: "RSVP secret is not configured.",
+    });
   }
 
   try {
-    await $fetch(rsvpWebhookUrl, { method: "POST", body: payload });
+    const response = await $fetch<{ ok: boolean }>(rsvpWebhookUrl, {
+      method: "POST",
+      body: {
+        ...payload,
+        secret: rsvpWebhookSecret,
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error("Google Sheets rejected the RSVP");
+    }
   } catch (e) {
-    console.error("[rsvp] webhook failed", e);
+    console.error("[rsvp] Google Sheets webhook failed", e);
+
     throw createError({ statusCode: 502, statusMessage: "We could not save your RSVP. Please try again." });
   }
   return { ok: true };

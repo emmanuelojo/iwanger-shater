@@ -21,7 +21,7 @@ const active = computed(() => weddingEvents.find((e) => e.id === activeId.value)
             aria-hidden="true"
           /> -->
 
-          <li v-for="(e, i) in weddingEvents" :key="e.id" v-reveal.right="i * 150" class="relative pl-10">
+          <li v-for="(e, i) in weddingEvents" :key="e.id" v-reveal.right="i * 150" class="relative">
             <!-- dot -->
             <!-- <span
               class="absolute left-0 top-8 flex h-6 w-6 items-center justify-center rounded-full border border-linen bg-milk shadow-emboss"
