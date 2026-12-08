@@ -43,10 +43,11 @@ async function submit() {
 
       <div v-reveal.scale class="card-paper mx-auto max-w-2xl p-6 sm:p-10">
         <!-- Success state -->
+
         <div v-if="status === 'success'" class="py-10 text-center">
-          <p class="foil text-4xl">Thank you</p>
+          <p class="foil text-gold text-4xl">Thank you</p>
           <div class="divider my-6" />
-          <p class="text-ink/70">
+          <p class="text-ink">
             {{
               form.attending === "yes"
                 ? "Your RSVP has been received. We can't wait to celebrate with you."
