@@ -86,7 +86,7 @@
   }
 
   .label {
-    @apply mb-2 block font-display text-xs uppercase tracking-invite text-ink/60;
+    @apply mb-2 block font-display text-xs uppercase tracking-invite text-ink;
   }
 }
 
