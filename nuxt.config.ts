@@ -13,16 +13,17 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     // server only
-    paystackSecretKey: "",
-    rsvpWebhookUrl: "",
+    paystackSecretKey: process.env.NUXT_PAYSTACK_SECRET_KEY,
+    rsvpWebhookUrl: process.env.NUXT_RSVP_WEBHOOK_URL,
+    rsvpWebhookSecret: process.env.NUXT_RSVP_SECRET,
     public: {
-      paystackPublicKey: "",
+      paystackPublicKey: process.env.NUXT_PUBLIC_PAYSTACK_PUBLIC_KEY,
       siteUrl: "https://iwanger-shater.vercel.app/",
     },
   },
   app: {
     head: {
-      title: "Iwanger 🤍 Shater",
+      title: "Iwanger 🤍 DondoShater  | We're Getting Married",
       meta: [
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         { name: "theme-color", content: "#FAF8F4" },
@@ -30,6 +31,13 @@ export default defineNuxtConfig({
           name: "description",
           content:
             "Together with their families, Iwanger & Shater request the pleasure of your company at GIM Guest House, Abuja.",
+        },
+      ],
+      link: [
+        {
+          rel: "icon",
+          type: "image/x-icon",
+          href: "https://res.cloudinary.com/dj3yahj56/image/upload/v1796682007/iwanger/logo_xwre3l.png",
         },
       ],
     },

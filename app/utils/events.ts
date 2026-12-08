@@ -18,8 +18,8 @@ export const weddingEvents: WeddingEvent[] = [
   //   mapQuery: "New Hope International School, Kuje, Abuja, Nigeria",
   // },
   {
-    id: "joining",
-    title: "Christian Joining",
+    id: "wedding",
+    title: "Wedding",
     time: "12:00 PM",
     venue: "GIM Guest House",
     address: "GIM Guest House, Plot CL2, AA3 Layout, Yakubu Chagwa Street off Koma Hills Street, Kuje, Abuja, Nigeria.",

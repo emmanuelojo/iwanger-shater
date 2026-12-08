@@ -25,7 +25,10 @@
       </div>
 
       <div class="divider my-8" />
-      <p class="text-xs uppercase tracking-widest text-ink/40">Made with 🤍 love</p>
+
+      <a href="https://jekon-dev.netlify.app/" target="_blank" class="text-xs uppercase tracking-widest text-ink/40">
+        Made with 🤍 love
+      </a>
     </div>
   </footer>
 </template>
