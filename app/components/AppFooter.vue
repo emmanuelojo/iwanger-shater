@@ -26,8 +26,14 @@
 
       <div class="divider my-8" />
 
-      <a href="https://jekon-dev.netlify.app/" target="_blank" class="text-xs uppercase tracking-widest text-ink/40">
-        Made with 🤍 love
+      <p class="tracking-widest text-gold">#FollowTheLight</p>
+
+      <a
+        href="https://jekon-dev.netlify.app/"
+        target="_blank"
+        class="mt-4 text-xs uppercase tracking-widest text-ink/40"
+      >
+        Made with <span class="animate-pulse">🤍</span>
       </a>
     </div>
   </footer>

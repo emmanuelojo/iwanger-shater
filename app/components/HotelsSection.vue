@@ -26,7 +26,7 @@
                 <span class="font-display text-gold">{{ h.tier }}</span>
               </div>
 
-              <p class="mt-4 flex-1 text-sm leading-relaxed text-ink/70">{{ h.description }}</p>
+              <!-- <p class="mt-4 flex-1 text-sm leading-relaxed text-ink/70">{{ h.description }}</p> -->
 
               <p v-if="h.distance" class="mt-4 text-xs uppercase tracking-widest text-ink/50">
                 {{ h.distance }} to venue
@@ -39,7 +39,14 @@
                 <CopyButton :value="h.groupCode" label="group code" />
               </div>
 
-              <a :href="hotelMapLink(h)" target="_blank" rel="noopener" class="btn-ghost mt-6 !py-2.5"> View hotel </a>
+              <a
+                :href="mapLinkUrl('GIM Guest House, Plot CL2, AA3 Layout, Yakubu Chagwa Street, Kuje, Abuja, Nigeria')"
+                target="_blank"
+                rel="noopener"
+                class="btn-ghost mt-6 !py-2.5"
+              >
+                View hotel
+              </a>
             </div>
           </article>
         </div>

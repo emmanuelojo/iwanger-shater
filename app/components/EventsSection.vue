@@ -6,11 +6,7 @@ const active = computed(() => weddingEvents.find((e) => e.id === activeId.value)
 <template>
   <section id="events" class="bg-pearl">
     <div class="section">
-      <SectionHeader
-        eyebrow="The celebrations"
-        title="Order of the Day"
-        subtitle="Two moments we would love to share with you. Tap an event to see it on the map."
-      />
+      <SectionHeader eyebrow="The celebration" title="Church Wedding" subtitle="Tap to see it on the map." />
 
       <div class="grid gap-10 lg:grid-cols-5 lg:gap-8">
         <!-- Timeline -->
