@@ -14,9 +14,9 @@ export const giftAccounts: Record<Currency, GiftAccount> = {
   NGN: {
     currency: "NGN",
     symbol: "₦",
-    bankName: "Your Bank (NGN)",
-    accountName: "Iwanger & Shater",
-    accountNumber: "0000000000",
+    bankName: "OPay",
+    accountName: "Adzer Esther Iwanger",
+    accountNumber: "9016567370",
   },
   USD: {
     currency: "USD",

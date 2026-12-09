@@ -611,3 +611,18 @@
     opacity: 0.8;
   }
 }
+
+/* .heart-beat {
+  animation: heartBeat 12s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  animation: heartBeat 1s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(5.5);
+  }
+} */
