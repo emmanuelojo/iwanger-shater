@@ -99,7 +99,7 @@ const { bride, groom, displayDate, venue } = wedding;
       class="left-2 sm:left-10 lg:left-24"
       :bulbs="[
         { length: 70, size: 34, delay: 0 },
-        { length: 170, size: 48, delay: -2.2 },
+        { length: 170, size: 48, delay: -2.2, hideOnMobile: true },
         { length: 110, size: 38, delay: -4.1, hideOnMobile: true },
       ]"
     />
@@ -107,18 +107,40 @@ const { bride, groom, displayDate, venue } = wedding;
       class="right-2 sm:right-10 lg:right-24"
       :bulbs="[
         { length: 120, size: 38, delay: -1.3, hideOnMobile: true },
-        { length: 190, size: 50, delay: -3.4 },
+        { length: 190, size: 50, delay: -3.4, hideOnMobile: true },
         { length: 80, size: 34, delay: -5.2 },
       ]"
     />
 
     <!-- Content -->
     <div class="relative mx-auto max-w-2xl text-center">
-      <p class="eyebrow rise" style="--d: 100ms">Save the date</p>
+      <p class="eyebrow rise" style="--d: 100ms">The families of</p>
 
-      <div class="divider draw my-8" style="--d: 300ms" />
+      <h1 class="mt-2">
+        <span
+          class="foil rise flex items-center justify-center tracking-[0.18em] text-gold text-2xl font-bold"
+          style="--d: 150ms"
+        >
+          Hon. Jacob & Mrs. Grace Adzer
+        </span>
 
-      <p class="eyebrow rise !text-dark-grey-brown" style="--d: 500ms">Together with their families</p>
+        <span class="rise my-2 block font-script text-gold sm:text-2xl" style="--d: 200ms"> & </span>
+
+        <span
+          class="foil rise flex items-center justify-center tracking-[0.18em] text-gold text-2xl font-bold"
+          style="--d: 250ms"
+        >
+          Rev. Dondo & Mrs. Charity Iorlamen
+        </span>
+      </h1>
+
+      <p class="eyebrow rise mt-4" style="--d: 300ms">Together with the CAPRO Family</p>
+
+      <p class="eyebrow rise mt-10" style="--d: 350ms">Request your presencee at the wedding</p>
+      <p class="eyebrow rise" style="--d: 400ms">solemnization of their children</p>
+
+      <!-- <div class="divider draw my-8" style="--d: 300ms" /> -->
+      <!-- <p class="eyebrow rise !text-dark-grey-brown" style="--d: 500ms">Together with their families</p> -->
 
       <h1 class="mt-8">
         <span
@@ -138,12 +160,12 @@ const { bride, groom, displayDate, venue } = wedding;
         </span>
       </h1>
 
-      <p class="eyebrow rise mx-auto mt-10 max-w-sm !text-dark-grey-brown leading-loose" style="--d: 1300ms">
+      <!-- <p class="eyebrow rise mx-auto mt-10 max-w-sm !text-dark-grey-brown leading-loose" style="--d: 1300ms">
         REQUEST THE PLEASURE OF YOUR PRESENCE AT THE CELEBRATION OF THEIR MARRIAGE
-      </p>
+      </p> -->
 
-      <p class="foil rise mt-8 text-3xl tracking-[0.35em] sm:text-4xl text-light-grey" style="--d: 1500ms">
-        {{ displayDate }}
+      <p class="foil rise mt-8 text-3xl tracking-[0.35em] sm:text-4xl text-gold/30" style="--d: 1500ms">
+        SAT {{ displayDate }}
       </p>
 
       <p class="eyebrow rise mt-8 !text-dark-grey-brown leading-loose" style="--d: 1650ms">
