@@ -30,7 +30,7 @@ export default defineNuxtConfig({
         {
           name: "description",
           content:
-            "Together with their families, Iwanger & Shater request the pleasure of your company at GIM Guest House, Abuja.",
+            "Together with their families, Iwanger & DondoShater request the pleasure of your company at GIM Guest House, Kuje, Abuja, Nigeria.",
         },
       ],
       link: [
