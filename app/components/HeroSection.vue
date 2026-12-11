@@ -118,7 +118,7 @@ const { bride, groom, displayDate, venue } = wedding;
 
       <h1 class="mt-2">
         <span
-          class="foil rise flex items-center justify-center tracking-[0.18em] text-gold text-2xl font-bold"
+          class="foil rise flex items-center justify-center tracking-[0.18em] text-gold text-base md:text-2xl font-bold"
           style="--d: 150ms"
         >
           Hon. Jacob & Mrs. Grace Adzer
@@ -127,7 +127,7 @@ const { bride, groom, displayDate, venue } = wedding;
         <span class="rise my-2 block font-script text-gold sm:text-2xl" style="--d: 200ms"> & </span>
 
         <span
-          class="foil rise flex items-center justify-center tracking-[0.18em] text-gold text-2xl font-bold"
+          class="foil rise flex items-center justify-center tracking-[0.18em] text-gold text-base md:text-2xl font-bold"
           style="--d: 250ms"
         >
           Rev. Dondo & Mrs. Charity Iorlamen
