@@ -21,13 +21,13 @@ export const giftAccounts: Record<Currency, GiftAccount> = {
   USD: {
     currency: "USD",
     symbol: "$",
-    bankName: "Your Bank (USD)",
-    accountName: "Iwanger & Shater",
-    accountNumber: "0000000000",
-    extras: [
-      { label: "SWIFT / BIC", value: "XXXXXXXX" },
-      { label: "Routing number", value: "000000000" },
-    ],
+    bankName: "Dollar Acct",
+    accountName: "Adzer Esther Iwanger",
+    accountNumber: "0627817404",
+    // extras: [
+    //   { label: "SWIFT / BIC", value: "XXXXXXXX" },
+    //   { label: "Routing number", value: "000000000" },
+    // ],
   },
 };
 

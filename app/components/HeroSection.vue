@@ -164,7 +164,7 @@ const { bride, groom, displayDate, venue } = wedding;
         REQUEST THE PLEASURE OF YOUR PRESENCE AT THE CELEBRATION OF THEIR MARRIAGE
       </p> -->
 
-      <p class="foil rise mt-8 text-3xl tracking-[0.35em] sm:text-4xl text-gold/30" style="--d: 1500ms">
+      <p class="foil rise mt-8 text-lg tracking-[0.35em] sm:text-4xl text-gold/30" style="--d: 1500ms">
         SAT {{ displayDate }}
       </p>
 

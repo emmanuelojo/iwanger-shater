@@ -21,12 +21,8 @@ const close = () => (open.value = false);
 
     <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:h-20">
       <!-- Monogram -->
-      <a
-        href="#top"
-        class="flex h-11 w-11 items-center justify-center rounded-full border border-gold/60"
-        aria-label="Back to top"
-      >
-        <img src="/images/logo4.jpg" alt="" class="h-11 min-h-11 w-11 min-w-11" />
+      <a href="#top" class="flex h-11 w-11 items-center justify-center rounded-full" aria-label="Back to top">
+        <img src="/images/logo.png" alt="" class="h-11 min-h-11 w-11 min-w-11" />
       </a>
 
       <!-- Desktop links -->
