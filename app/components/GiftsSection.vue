@@ -120,7 +120,8 @@ const rows = computed(() => [
         </button>
       </div>
 
-      <div class="grid gap-8 lg:grid-cols-2">
+      <!-- grid gap-8 lg:grid-cols-2 no paystack for now -->
+      <div class="w-full max-w-[400px] mx-auto">
         <!-- Bank transfer -->
         <div v-reveal.left class="card-paper p-6 sm:p-10">
           <p class="eyebrow">Bank transfer</p>
@@ -139,7 +140,7 @@ const rows = computed(() => [
         </div>
 
         <!-- Paystack -->
-        <div v-reveal.right="150" class="card-paper p-6 sm:p-10">
+        <!-- <div v-reveal.right="150" class="card-paper p-6 sm:p-10">
           <p class="eyebrow">Pay online</p>
           <h3 class="mt-3 font-display text-3xl text-ink">Card or bank via Paystack</h3>
           <div class="divider !mx-0 my-6" />
@@ -206,7 +207,7 @@ const rows = computed(() => [
             </button>
             <p class="text-center text-xs text-ink/50">Secured by Paystack</p>
           </form>
-        </div>
+        </div> -->
       </div>
     </div>
   </section>
