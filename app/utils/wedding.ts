@@ -18,6 +18,7 @@ export const wedding: WeddingConfig = {
 
 export const navLinks = [
   { label: "Events", href: "#events" },
+  { label: "Gallery", href: "#gallery" },
   { label: "Stay", href: "#stay" },
   { label: "RSVP", href: "#rsvp" },
   { label: "Gifts", href: "#gifts" },

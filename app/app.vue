@@ -54,6 +54,7 @@ useHead({
       <ToastSection />
       <CountdownSection />
       <EventsSection />
+      <GallerySection />
       <HotelsSection />
       <RsvpSection />
       <GiftsSection />

@@ -88,6 +88,14 @@
   .label {
     @apply mb-2 block font-display text-xs uppercase tracking-invite text-ink;
   }
+
+  /* round raised icon button */
+  .icon-btn {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full bg-milk text-gold-dark
+           shadow-emboss transition duration-300 hover:-translate-y-0.5 hover:bg-chalk
+           active:translate-y-0 active:shadow-pressed
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light;
+  }
 }
 
 /* ───────────── Scroll reveal (driven by v-reveal) ───────────── */
@@ -626,3 +634,249 @@
     transform: scale(5.5);
   }
 } */
+
+/* ───────────── Gallery ───────────── */
+
+/* Filter reshuffle (FLIP) */
+.tile-move {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tile-enter-active {
+  transition:
+    opacity 0.6s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 50ms);
+}
+.tile-leave-active {
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+.tile-enter-from,
+.tile-leave-to {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+/* Tile: 3D tilt driven by --rx / --ry */
+.tile {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease;
+  will-change: transform;
+}
+.tile:hover {
+  transition-duration: 0.15s, 0.5s;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 30px 50px -24px rgba(110, 100, 85, 0.45);
+}
+
+/* Photo: hover zoom (parallax drift lives on the <img> itself) */
+.tile-zoom {
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tile:hover .tile-zoom {
+  transform: scale(1.06);
+}
+.tile-img {
+  transition: filter 0.8s ease;
+  filter: saturate(0.8) brightness(1.04);
+}
+.tile:hover .tile-img,
+.tile:focus-visible .tile-img {
+  filter: saturate(1.05) brightness(1);
+}
+
+/* Lantern veil: frosted milk with a hole that follows the cursor */
+.tile-veil {
+  background: linear-gradient(160deg, rgba(254, 253, 251, 0.66), rgba(238, 233, 223, 0.58));
+  -webkit-mask-image: radial-gradient(
+    circle 150px at var(--x, -400px) var(--y, -400px),
+    transparent 0%,
+    transparent 32%,
+    #000 100%
+  );
+  mask-image: radial-gradient(
+    circle 150px at var(--x, -400px) var(--y, -400px),
+    transparent 0%,
+    transparent 32%,
+    #000 100%
+  );
+  transition: opacity 0.5s ease;
+}
+.tile:focus-visible .tile-veil {
+  opacity: 0;
+}
+
+/* Soft highlight under the pointer */
+.tile-sheen {
+  background: radial-gradient(
+    circle 170px at var(--x, -400px) var(--y, -400px),
+    rgba(255, 255, 255, 0.4),
+    transparent 70%
+  );
+  mix-blend-mode: soft-light;
+}
+
+/* Touch screens: no cursor, so keep the veil very light */
+@media (hover: none) {
+  .tile-veil {
+    opacity: 0.2;
+  }
+  .tile-img {
+    filter: none;
+  }
+}
+
+/* Scroll-driven entrance + parallax (progressive enhancement) */
+@keyframes tile-rise {
+  from {
+    opacity: 0;
+    transform: translateY(70px) scale(0.94);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+@keyframes img-drift {
+  from {
+    transform: translateY(-5%) scale(1.14);
+  }
+  to {
+    transform: translateY(5%) scale(1.14);
+  }
+}
+@supports (animation-timeline: view()) {
+  .tile-rise {
+    animation: tile-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+  .tile-img {
+    animation: img-drift linear both;
+    animation-timeline: view();
+  }
+}
+
+/* ───────────── Lightbox ───────────── */
+.lb-light {
+  background: radial-gradient(
+    560px circle at var(--mx, 50%) var(--my, 30%),
+    rgba(255, 255, 255, 0.95),
+    transparent 70%
+  );
+}
+
+.lb-enter-active {
+  transition: opacity 0.5s ease;
+}
+.lb-leave-active {
+  transition: opacity 0.35s ease;
+}
+.lb-enter-from,
+.lb-leave-to {
+  opacity: 0;
+}
+
+.lb-enter-active .lb-frame {
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s ease;
+}
+.lb-enter-from .lb-frame {
+  transform: scale(0.9) translateY(24px);
+  filter: blur(10px);
+}
+
+/* Slide between photos (direction aware) */
+.slide-next-enter-active,
+.slide-prev-enter-active {
+  transition:
+    opacity 0.45s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.45s ease;
+}
+.slide-next-leave-active,
+.slide-prev-leave-active {
+  transition:
+    opacity 0.22s ease,
+    transform 0.3s ease,
+    filter 0.22s ease;
+}
+.slide-next-enter-from {
+  opacity: 0;
+  transform: translateX(70px) scale(0.97);
+  filter: blur(5px);
+}
+.slide-next-leave-to {
+  opacity: 0;
+  transform: translateX(-70px) scale(0.97);
+  filter: blur(5px);
+}
+.slide-prev-enter-from {
+  opacity: 0;
+  transform: translateX(-70px) scale(0.97);
+  filter: blur(5px);
+}
+.slide-prev-leave-to {
+  opacity: 0;
+  transform: translateX(70px) scale(0.97);
+  filter: blur(5px);
+}
+
+/* Loading shimmer */
+@keyframes shimmer-x {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+.lb-skeleton {
+  background: linear-gradient(100deg, #eee9df 30%, #fff 50%, #eee9df 70%);
+  background-size: 200% 100%;
+  animation: shimmer-x 1.6s linear infinite;
+}
+
+/* Slideshow progress line */
+@keyframes lb-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.lb-progress {
+  transform-origin: left;
+  animation: lb-progress 5s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .tile-zoom,
+  .tile-img {
+    transition: none;
+    transform: none !important;
+  }
+  .tile-rise,
+  .tile-img,
+  .lb-skeleton,
+  .lb-progress {
+    animation: none !important;
+  }
+  .tile-move,
+  .tile-enter-active,
+  .tile-leave-active,
+  .lb-enter-active .lb-frame,
+  .slide-next-enter-active,
+  .slide-prev-enter-active {
+    transition: opacity 0.2s ease !important;
+  }
+}
