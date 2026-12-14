@@ -136,7 +136,7 @@ const { bride, groom, displayDate, venue } = wedding;
 
       <p class="eyebrow rise mt-4" style="--d: 300ms">Together with the CAPRO Family</p>
 
-      <p class="eyebrow rise mt-10" style="--d: 350ms">Request your presencee at the wedding</p>
+      <p class="eyebrow rise mt-10" style="--d: 350ms">Request your presence at the wedding</p>
       <p class="eyebrow rise" style="--d: 400ms">solemnization of their children</p>
 
       <!-- <div class="divider draw my-8" style="--d: 300ms" /> -->
@@ -165,7 +165,7 @@ const { bride, groom, displayDate, venue } = wedding;
       </p> -->
 
       <p class="foil rise mt-8 text-lg tracking-[0.35em] sm:text-4xl text-gold/30" style="--d: 1500ms">
-        SAT {{ displayDate }}
+        {{ displayDate }}
       </p>
 
       <p class="eyebrow rise mt-8 !text-dark-grey-brown leading-loose" style="--d: 1650ms">

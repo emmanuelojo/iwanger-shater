@@ -103,7 +103,7 @@ const rows = computed(() => [
       <SectionHeader
         eyebrow="Gifts"
         title="With Gratitude"
-        subtitle="Your presence is our gift. However, should you wish to bless us with a gift, we would appreciate monetary gifts or bank transfers. Thank you!"
+        subtitle="Your presence is our gift! However, should you wish to bless us with a gift, we would kindly appreciate a monetary gift due to post-wedding travel logistics. Thank you for your love and generosity!"
       />
 
       <!-- Currency switch -->
