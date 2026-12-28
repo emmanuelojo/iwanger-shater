@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import DressCodeSection from "./components/DressCodeSection.vue";
+import FAQsSection from "./components/FAQsSection.vue";
+import StorySection from "./components/StorySection.vue";
+
 const {
   public: { siteUrl },
 } = useRuntimeConfig();
@@ -53,11 +57,14 @@ useHead({
       <HeroSection />
       <ToastSection />
       <CountdownSection />
-      <EventsSection />
-      <GallerySection />
-      <HotelsSection />
+      <StorySection />
       <RsvpSection />
+      <EventsSection />
+      <HotelsSection />
+      <FAQsSection />
       <GiftsSection />
+      <DressCodeSection />
+      <GallerySection />
     </main>
     <AppFooter />
   </div>

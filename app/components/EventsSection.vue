@@ -4,7 +4,7 @@ const active = computed(() => weddingEvents.find((e) => e.id === activeId.value)
 </script>
 
 <template>
-  <section id="events" class="bg-pearl">
+  <section id="ceremony" class="bg-milk">
     <div class="section">
       <SectionHeader eyebrow="The celebration" title="Wedding Ceremony" subtitle="Tap to see it on the map." />
 

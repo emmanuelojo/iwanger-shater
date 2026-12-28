@@ -58,7 +58,7 @@ function onLeave(e: PointerEvent) {
 </script>
 
 <template>
-  <section id="gallery" class="bg-milk">
+  <section id="gallery">
     <div class="section">
       <SectionHeader
         eyebrow="Moments in light"
