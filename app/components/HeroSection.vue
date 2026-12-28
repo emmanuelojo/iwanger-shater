@@ -3,7 +3,7 @@
 <template>
   <section id="welcome" class="scroll-mt-16">
     <img
-      :src="`https://i.pinimg.com/736x/3b/67/6a/3b676a2e4428ce07696c925908570937.jpg`"
+      :src="`https://img.magnific.com/premium-photo/cute-cartoon-bride-groom-wedding-illustration_1121478-11804.jpg?semt=ais_hybrid&w=740&q=80`"
       alt="Iwanger and DondoShater"
       fetchpriority="high"
       class="h-[65svh] w-full object-cover lg:h-[75vh]"
