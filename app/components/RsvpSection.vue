@@ -60,11 +60,27 @@ async function submit() {
           <div class="grid gap-6 sm:grid-cols-2">
             <div>
               <label class="label" for="name">Full name</label>
-              <input id="name" v-model="form.name" class="field" type="text" required autocomplete="name" />
+              <input
+                id="name"
+                v-model="form.name"
+                class="field"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="John Doe"
+              />
             </div>
             <div>
               <label class="label" for="email">Email</label>
-              <input id="email" v-model="form.email" class="field" type="email" required autocomplete="email" />
+              <input
+                id="email"
+                v-model="form.email"
+                class="field"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="john@mail.com"
+              />
             </div>
           </div>
 

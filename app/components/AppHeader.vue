@@ -1,73 +1,125 @@
 <script setup lang="ts">
-const open = ref(false);
-const scrolled = ref(false);
+import { navLinks } from "~/utils/wedding";
 
-onMounted(() => {
-  const onScroll = () => (scrolled.value = window.scrollY > 24);
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onBeforeUnmount(() => window.removeEventListener("scroll", onScroll));
+const open = ref(false);
+const active = useActiveSection(navLinks.map((item) => item.id));
+const strip = ref<HTMLElement>();
+
+// Keep the current tab centred in the horizontal mobile bar.
+watch(active, (id) => {
+  const box = strip.value;
+  const tab = box?.querySelector<HTMLElement>(`[data-id="${id}"]`);
+  if (box && tab) box.scrollTo({ left: tab.offsetLeft - (box.clientWidth - tab.offsetWidth) / 2 });
 });
 
-const close = () => (open.value = false);
+watch(open, (value) => {
+  document.body.style.overflow = value ? "hidden" : "";
+});
+
+async function go(id: string) {
+  open.value = false;
+  document.body.style.overflow = ""; // unlock before scrolling
+  await nextTick();
+  document.getElementById(id)?.scrollIntoView();
+  history.replaceState(history.state, "", `#${id}`);
+}
+
+const onKey = (e: KeyboardEvent) => {
+  if (e.key === "Escape") open.value = false;
+};
+onMounted(() => window.addEventListener("keydown", onKey));
+onBeforeUnmount(() => {
+  window.removeEventListener("keydown", onKey);
+  document.body.style.overflow = "";
+});
 </script>
 
 <template>
-  <header
-    class="fixed inset-x-0 top-0 z-50 transition-all duration-500"
-    :class="scrolled || open ? 'bg-milk/80 shadow-[0_1px_0_#E7DFD2] backdrop-blur-md' : 'bg-transparent'"
-  >
-    <div class="scroll-progress" aria-hidden="true" />
+  <header class="sticky top-0 z-40 border-b border-ink/10 bg-ivory">
+    <!-- Mobile: menu button + horizontally scrolling tabs -->
+    <div class="flex h-16 items-stretch lg:hidden">
+      <button
+        type="button"
+        class="flex w-14 shrink-0 items-center justify-center"
+        :aria-expanded="open"
+        aria-controls="mobile-menu"
+        :aria-label="open ? 'Close menu' : 'Open menu'"
+        @click="open = !open"
+      >
+        <span class="relative block h-4 w-6">
+          <span
+            class="absolute left-0 h-0.5 w-6 bg-ink transition-all"
+            :class="open ? 'top-[7px] rotate-45' : 'top-0'"
+          />
+          <span class="absolute left-0 top-[7px] h-0.5 w-6 bg-ink" :class="{ 'opacity-0': open }" />
+          <span
+            class="absolute left-0 h-0.5 w-6 bg-ink transition-all"
+            :class="open ? 'top-[7px] -rotate-45' : 'top-[14px]'"
+          />
+        </span>
+      </button>
 
-    <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:h-20">
-      <!-- Monogram -->
-      <a href="#top" class="flex h-11 w-11 items-center justify-center rounded-full" aria-label="Back to top">
-        <img src="/images/logo.png" alt="" class="h-11 min-h-11 w-11 min-w-11" />
-      </a>
+      <nav aria-label="Sections" class="min-w-0 flex-1">
+        <ul
+          ref="strip"
+          class="relative flex h-full overflow-x-auto overscroll-x-contain [scrollbar-width:none] motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden"
+        >
+          <li v-for="item in navLinks" :key="item.id" :data-id="item.id" class="flex shrink-0">
+            <a
+              :href="`#${item.id}`"
+              class="flex items-center px-5"
+              :aria-current="active === item.id ? 'location' : undefined"
+              @click.prevent="go(item.id)"
+            >
+              <span
+                class="whitespace-nowrap border-b-2 py-2 font-serif text-lg uppercase tracking-wide"
+                :class="active === item.id ? 'border-gold' : 'border-transparent'"
+              >
+                {{ item.label }}
+              </span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
 
-      <!-- Desktop links -->
-      <ul class="hidden items-center gap-10 md:flex">
-        <li v-for="link in navLinks" :key="link.href">
+    <!-- Mobile: full-screen menu -->
+    <nav
+      v-show="open"
+      id="mobile-menu"
+      aria-label="Main"
+      class="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-ivory lg:hidden"
+    >
+      <ul class="flex min-h-full flex-col items-center justify-center gap-1 py-8">
+        <li v-for="item in navLinks" :key="item.id">
           <a
-            :href="link.href"
-            class="font-display text-sm uppercase tracking-invite text-dark-grey-brown transition hover:text-gold"
+            :href="`#${item.id}`"
+            class="block px-6 py-3 text-sm uppercase tracking-[0.25em]"
+            :class="{ 'text-gold': active === item.id }"
+            :aria-current="active === item.id ? 'location' : undefined"
+            @click.prevent="go(item.id)"
           >
-            {{ link.label }}
+            {{ item.label }}
           </a>
         </li>
       </ul>
-
-      <!-- Mobile toggle -->
-      <button class="relative h-10 w-10 md:hidden" :aria-expanded="open" aria-label="Toggle menu" @click="open = !open">
-        <span
-          class="absolute left-2 top-[15px] h-px w-6 bg-gold transition"
-          :class="open && 'translate-y-[5px] rotate-45'"
-        />
-        <span
-          class="absolute left-2 top-[25px] h-px w-6 bg-gold transition"
-          :class="open && '-translate-y-[5px] -rotate-45'"
-        />
-      </button>
     </nav>
 
-    <!-- Mobile panel -->
-    <Transition
-      enter-active-class="transition duration-300"
-      enter-from-class="opacity-0 -translate-y-2"
-      leave-active-class="transition duration-200"
-      leave-to-class="opacity-0 -translate-y-2"
-    >
-      <ul v-if="open" class="space-y-6 px-6 pb-10 pt-4 text-center md:hidden">
-        <li v-for="link in navLinks" :key="link.href">
+    <!-- Desktop -->
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex justify-center gap-8 py-5">
+        <li v-for="item in navLinks" :key="item.id">
           <a
-            :href="link.href"
-            class="font-display text-lg uppercase tracking-invite text-dark-grey-brown"
-            @click="close"
+            :href="`#${item.id}`"
+            class="border-b pb-1 text-xs uppercase tracking-[0.2em] hover:text-gold"
+            :class="active === item.id ? 'border-gold text-gold' : 'border-transparent'"
+            :aria-current="active === item.id ? 'location' : undefined"
+            @click.prevent="go(item.id)"
           >
-            {{ link.label }}
+            {{ item.label }}
           </a>
         </li>
       </ul>
-    </Transition>
+    </nav>
   </header>
 </template>
